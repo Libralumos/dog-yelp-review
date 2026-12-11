@@ -1,11 +1,10 @@
-import os
+import pathlib as pl
 
-LINE = "★★★★☆ — Warm lap, great snacks, but the human hogs the bed and fires up the vacuum monster daily. Still, the belly rubs keep me coming back."
+# Two halves, one space between them.
+lead = "★★★★☆ — Warm lap, great snacks, but the human hogs the bed and fires up the vacuum monster daily."
+trail = "Still, the belly rubs keep me coming back."
+line = " ".join((lead, trail))
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w") as f:
-        f.write(LINE + "\n")
-
-if __name__ == "__main__":
-    main()
+target = pl.Path("/output/entry.txt")
+target.parent.mkdir(parents=True, exist_ok=True)
+target.write_text(line + "\n")
